@@ -409,6 +409,55 @@ pre.pv{white-space:pre-wrap;font:400 .8rem/1.9 Vazirmatn,monospace;background:va
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .aurora{display:none}
 }
+
+/* ══════════════ RESPONSIVE DISPLAY REFINEMENT ══════════════ */
+/* Keep the brand and header controls clear of the desktop navigation rail. */
+header{min-width:0;gap:clamp(5px,.7vw,11px)}
+.brand{min-width:0;flex:0 1 auto;gap:clamp(7px,.7vw,11px)}
+.brand-name{font-size:clamp(1rem,1.15vw,1.22rem);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.brand .mark{width:clamp(32px,2.5vw,40px);height:clamp(32px,2.5vw,40px);flex:0 0 clamp(32px,2.5vw,40px)}
+.hbtn{flex:0 0 auto}
+
+/* Desktop and wide landscape: reserve the full rail width in the header too. */
+@media (min-width:900px){
+  :root{--rail-w:clamp(96px,7.55vw,124px);--head-h:clamp(56px,5.1vw,68px)}
+  header{padding-right:calc(var(--rail-w) + clamp(14px,1.8vw,28px));padding-left:clamp(14px,2vw,30px)}
+  .brand{max-width:min(34vw,390px)}
+  .brand-name{font-size:clamp(1.02rem,1.18vw,1.3rem)}
+  .brand small{font-size:clamp(.58rem,.62vw,.7rem)}
+  main{width:100%;max-width:calc(1240px + var(--rail-w));padding-right:calc(var(--rail-w) + clamp(20px,2.2vw,34px));padding-left:clamp(20px,2.2vw,34px)}
+  nav{width:var(--rail-w);right:0;left:auto}
+}
+
+/* Landscape tablets and compact laptops: prevent the header from compressing awkwardly. */
+@media (min-width:700px) and (max-width:1199px) and (orientation:landscape){
+  header{gap:6px;padding-inline:10px}
+  .brand{gap:7px}
+  .brand-name{font-size:clamp(.94rem,1.6vw,1.12rem)}
+  .brand .mark{width:32px;height:32px;flex-basis:32px}
+  .hbtn{min-height:34px;padding:4px 8px;font-size:clamp(.62rem,.85vw,.72rem)}
+}
+
+/* Very wide screens: keep content centered and prevent oversized typography. */
+@media (min-width:1400px){
+  main{max-width:calc(1460px + var(--rail-w))}
+  .brand-name{font-size:clamp(1.12rem,1.25vw,1.34rem)}
+}
+
+/* Short landscape displays: compact the rail without relying on a single fixed device size. */
+@media (min-width:900px) and (orientation:landscape) and (max-height:760px){
+  :root{--rail-w:clamp(82px,6.2vw,104px);--head-h:54px}
+  header{padding-right:calc(var(--rail-w) + 16px)}
+  nav{width:var(--rail-w);gap:5px;padding:8px 6px}
+  nav button{padding:5px 2px;font-size:clamp(.58rem,.72vw,.68rem)}
+  nav .ic{width:clamp(30px,2.7vw,36px);height:clamp(30px,2.7vw,36px)}
+  main{padding-right:calc(var(--rail-w) + 20px);padding-top:14px}
+}
+
+/* Ensure no child can force horizontal overflow at unusual viewport ratios. */
+html,body{max-width:100%;overflow-x:clip}
+main,#view{min-width:0}
+
 </style>
 </head>
 <body>
